@@ -1,0 +1,120 @@
+{UTF-8}
+Capacidad lavado=12
+	~	prendas
+	~		|
+
+Flujo de lavado=PULSE TRAIN(Frecuencia de lavado, 1, Frecuencia de lavado, 30) * MIN(\
+		Ropa sucia acumulada, Capacidad lavado)
+	~	prendas/Day
+	~		|
+
+Frecuencia de lavado=7
+	~	Day
+	~		|
+
+Prendas usadas al día=3
+	~	prendas/Day
+	~		|
+
+Ropa limpia disponible= INTEG (Flujo de lavado-Uso de ropa,
+		20)
+	~	prendas
+	~		|
+
+Ropa sucia acumulada= INTEG (Uso de ropa-Flujo de lavado,
+		0)
+	~	prendas
+	~		|
+
+Uso de ropa=MIN(Ropa limpia disponible, Prendas usadas al día)
+	~	prendas/Day
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 30
+	~	Day
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Day
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Day [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Day [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,100,2
+10,1,Ropa limpia disponible,239,265,183,156,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,Ropa sucia acumulada,1423,294,204,147,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,3,5,1,100,0,0,22,0,192,0,-1--1--1,,1|(548,398)|
+1,4,5,2,4,0,0,22,0,192,0,-1--1--1,,1|(952,398)|
+11,5,0,680,398,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,6,Uso de ropa,680,432,47,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,7,9,2,100,0,0,22,0,192,0,-1--1--1,,1|(948,174)|
+1,8,9,1,4,0,0,22,0,192,0,-1--1--1,,1|(543,174)|
+11,9,0,671,174,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,10,Flujo de lavado,671,208,57,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,11,Prendas usadas al día,770,533,60,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,12,Frecuencia de lavado,562,315,53,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,13,Capacidad lavado,841,302,66,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,14,11,6,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,15,1,6,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,16,12,10,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,17,13,10,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,18,2,10,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+1:Escenario_14dias.vdfx
+1:Escenario_7dias.vdfx
+1:Escenario_3dias.vdfx
+4:Time
+5:Frecuencia de lavado
+9:Escenario_14dias
+19:100,0
+24:0
+25:30
+26:30
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+130:1
+129:1
+42:1
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
+128:0
